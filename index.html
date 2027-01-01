@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدايا خالد للعائلة | 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f4cf73;
+      --gold-dark: #b98624;
+      --bg-dark: #090b12;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --border: rgba(244, 207, 115, 0.28);
+      --text: #f8f6f2;
+      --muted: #cfc8bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(244, 207, 115, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(120, 82, 169, 0.2), transparent 40%),
+        linear-gradient(160deg, #07090f 0%, #121524 55%, #090b12 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 68px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 34px 20px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      background: rgba(244, 207, 115, 0.08);
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 5vw, 2.9rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #11131d;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(244, 207, 115, 0.3);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .section-count {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .quotes-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quote-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(244, 207, 115, 0.16);
+    }
+
+    .quote-main {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .quote-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #11131d;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    }
+
+    .quote-text {
+      font-size: 1.04rem;
+      line-height: 1.8;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: rgba(244, 207, 115, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(244, 207, 115, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #11131d;
+    }
+
+    .copy-btn.copied {
+      background: #1f8a5b;
+      border-color: #34c786;
+      color: #fff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #11131d;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 600px) {
+      .quote-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .copy-btn {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">بداية العام 2027</div>
+      <h1>هدايا مقدمة من خالد</h1>
+      <p class="subtitle">رسائل وعبارات محبة وتقدير لكل فرد من العائلة — اختر القسم لعرض 10 عبارات خاصة وانسخها بضغطة واحدة.</p>
+    </header>
+
+    <nav class="tabs" id="tabs"></nav>
+
+    <main class="section-card">
+      <div class="section-top">
+        <h2 class="section-title" id="sectionTitle"></h2>
+        <span class="section-count">10 عبارات خاصة</span>
+      </div>
+      <div class="quotes-list" id="quotesList"></div>
+    </main>
+
+    <footer class="footer">من خالد إلى أهله وأحبابه • 2027</footer>
+  </div>
+
+  <div class="toast" id="toast">تم نسخ العبارة</div>
+
+  <script>
+    const sections = [
+      {
+        id: "sister",
+        tab: "أختي",
+        title: "هدية من خالد لـ أخته",
+        quotes: [
+          "أختي الغالية، بداية سنة جديدة وأنتِ أجمل سند ورفيقة درب في حياتي.",
+          "الله يحفظك ويبارك في عمرك، وجودك لحاله يطمن القلب.",
+          "كل عام وأنتِ بخير يا قطعة من روحي وضحكة البيت.",
+          "يا رب تفتح لكِ 2027 أبواب الفرح والنجاح من أوسعها.",
+          "مهما كبرنا تبقين أقرب صديقة وأصدق قلب عرفته.",
+          "أفخر فيكِ وفي طيبتك، وأدعي لكِ في كل بداية عام.",
+          "عسى أيامك الجاية كلها راحة بال وتحقيق أماني.",
+          "شكراً على كل موقف وقفتيه معي بدون تردد.",
+          "أنتِ نعمة كبيرة أحمد الله عليها في كل سنة تمر.",
+          "سنة سعيدة عليكِ يا أختي، وربي لا يخليني منك."
+        ]
+      },
+      {
+        id: "mother",
+        tab: "والدتي",
+        title: "هدية من خالد لـ والدته",
+        quotes: [
+          "أمي الحبيبة، كل عام وأنتِ تاج رأسي وبركة بيتنا.",
+          "دعواتك هي اللي تفتح طريقي في كل سنة جديدة.",
+          "يا رب يرزقك الصحة والعافية وطول العمر في 2027.",
+          "مهما كتبت ما أوفيكِ حقك يا أغلى إنسانة في الكون.",
+          "سنة جديدة تبدأ وأنا أطلب من الله يرضيكِ ويسعد قلبك.",
+          "حضنك أمان، وصوتك راحة، ووجودك حياة.",
+          "الله لا يذيقك تعباً ولا حزناً في كل أيامك القادمة.",
+          "كل عام وأنتِ أجمل ما أملك في هذه الدنيا.",
+          "أحبك يا أمي حباً يكبر مع كل عام يمر.",
+          "جعل الجنة دارك، وراحة البال رفيقتك دائماً."
+        ]
+      },
+      {
+        id: "father",
+        tab: "والدي",
+        title: "هدية من خالد لـ والده",
+        quotes: [
+          "والدي الغالي، كل عام وأنتِ فخري وقدوتي وسندي.",
+          "في بداية 2027، أسأل الله أن يمدك بالصحة والقوة والعافية.",
+          "تعلمت منك معنى الرجولة والثبات، وأبقى ممتناً لك العمر كله.",
+          "وجودك في حياتي يطمئنني مهما اشتدت الظروف.",
+          "يا رب يبارك في عمرك ويجعل أيامك القادمة كلها خير.",
+          "كل عام وأنتِ بخير يا أعظم أب عرفته.",
+          "دعواتي لك لا تنقطع في أول السنة وفي كل حين.",
+          "أعتز باسمك وأفتخر بكل كلمة نصحتني فيها.",
+          "عسى الله يجزيك عني خير الجزاء ويكرمك براحة البال.",
+          "سنة مباركة عليك يا والدي، ودمت لنا ذخر."
+        ]
+      },
+      {
+        id: "mujahid",
+        tab: "خالي مجاهد",
+        title: "هدية من خالد لـ خاله مجاهد",
+        quotes: [
+          "خالي مجاهد، كل عام وأنتِ بخير وبصحة وسلامة مع بداية 2027.",
+          "مواقفك وكرمك وحضورك لهم مكانة كبيرة في قلبي.",
+          "الله يبارك في عمرك ويزيدك من فضله وتوفيقه.",
+          "يا رب تكون سنة خير وفتح ورزق عليك يا خالي.",
+          "أقدّر نصائحك ومحبتك الصادقة في كل وقت.",
+          "وجودك بيننا يعطي للمجلس هيبة ودفء.",
+          "عسى أيامك القادمة كلها أفراح وأخبار تسرّك.",
+          "من القلب أشكرك على اهتمامك ودعمك الدائم.",
+          "كل عام وأنتِ سند وعزوة لنا جميعاً.",
+          "سنة جديدة سعيدة عليك يا خالي مجاهد."
+        ]
+      },
+      {
+        id: "majed",
+        tab: "خالي ماجد",
+        title: "هدية من خالد لـ خاله ماجد",
+        quotes: [
+          "خالي ماجد، بداية عام جديد وأنتِ بأتم صحة وعافية.",
+          "محبتك وطيب معشرك يسبقون كل كلام يا خالي.",
+          "يا رب تكتب لك 2027 نجاحاً وراحة بال وتوفيقاً.",
+          "أفخر بقربك وأسعد دائماً بوجودك وشوفتك.",
+          "الله يحفظك ويطوّل في عمرك على طاعته.",
+          "كل عام وأنتِ بخير يا صاحب القلب الكبير.",
+          "عسى كل خطوة تخطيها في السنة الجديدة تكون مباركة.",
+          "شكراً على كل كلمة طيبة ووقفة صادقة منك.",
+          "أدعي لك بالرزق الواسع والسكينة الدائمة.",
+          "سنة سعيدة ومليئة بالخير عليك يا خالي ماجد."
+        ]
+      },
+      {
+        id: "mohammed",
+        tab: "خالي محمد",
+        title: "هدية من خالد لـ خاله محمد",
+        quotes: [
+          "خالي محمد، كل عام وأنتِ بخير وسعادة مع مطلع السنة الجديدة.",
+          "حكمتك وهدوؤك وطيبتك مدرسة نتعلم منها.",
+          "أسأل الله أن يجعل 2027 عاماً مليئاً بالبركة عليك.",
+          "مقدارك غالٍ في قلبي، والله يديم عزك وصحتك.",
+          "يا رب يبعد عنك كل هم ويكتب لك كل فرح.",
+          "سعدت وتشرفت دائماً بمواقفك الطيبة معنا.",
+          "كل عام وأنتِ بخير يا خالي العزيز.",
+          "عسى أيامك الجاية كلها أمان وتوفيق.",
+          "لك مني كل التقدير والاحترام والمحبة.",
+          "سنة جديدة مباركة عليك يا خالي محمد."
+        ]
+      },
+      {
+        id: "sulaiman",
+        tab: "خالي سليمان",
+        title: "هدية من خالد لـ خاله سليمان",
+        quotes: [
+          "خالي سليمان، كل عام وأنتِ بألف خير مع بداية 2027.",
+          "أقدّر شهامتك وحضورك الجميل في كل مناسبة.",
+          "الله يرزقك الصحة والعافية وراحة القلب الدائمة.",
+          "يا رب تكون سنة خير وتيسير لكل أمورك.",
+          "محبتك واحترامك في قلبي ثابتين لا يتغيرون.",
+          "عسى الله يبارك في أهلك ومالك وعمرك.",
+          "كل عام وأنتِ بخير يا خالي الغالي.",
+          "أدعي لك بأيام مليئة بالطمأنينة والمسرات.",
+          "شكراً على كل دعم وودّ تقدمه لنا.",
+          "سنة جديدة سعيدة عليك يا خالي سليمان."
+        ]
+      },
+      {
+        id: "firdaws",
+        tab: "خالتي فردوس",
+        title: "هدية من خالد لـ خالته فردوس",
+        quotes: [
+          "خالتي فردوس، كل عام وأنتِ بخير وبركة مع بداية السنة.",
+          "طيبتك وحنانك لهم أثر جميل في قلبي ما ينسى.",
+          "أسأل الله أن يلبسك ثوب الصحة والعافية في 2027.",
+          "يا رب يجعل أيامك كلها فرح وطمأنينة وسرور.",
+          "وجودك بيننا يضيف محبة وجمالاً لا يوصف.",
+          "أدعي لك في كل عام أن يحقق الله أمانيك.",
+          "كل عام وأنتِ بخير يا أغلى خالة.",
+          "عسى الله يبعد عنك كل تعب ويكرمك براحة البال.",
+          "لكِ مني كل الاحترام والمحبة الصادقة.",
+          "سنة جديدة سعيدة عليكِ يا خالتي فردوس."
+        ]
+      },
+      {
+        id: "faiza",
+        tab: "خالتي فائزة",
+        title: "هدية من خالد لـ خالته فائزة",
+        quotes: [
+          "خالتي فائزة، كل عام وأنتِ بألف خير وسعادة في 2027.",
+          "دعواتك وقلبك الطيب نعمة نحمد الله عليها.",
+          "يا رب يبارك في عمرك ويزيدك نوراً وصحة.",
+          "أفخر بمحبتك واهتمامك الدائم بنا يا خالتي.",
+          "عسى السنة الجديدة تفتح لكِ أبواب الخير والرزق.",
+          "ضحكتك وكلامك الحلو يزرعون الفرح في المكان.",
+          "الله يحفظك من كل سوء ويطوّل في عمرك.",
+          "كل عام وأنتِ بخير يا غالية على القلب.",
+          "شكراً لكل ودّ وجميل تمنحينا إياه.",
+          "سنة مباركة عليكِ يا خالتي فائزة."
+        ]
+      },
+      {
+        id: "zainab",
+        tab: "خالتي زينب",
+        title: "هدية من خالد لـ خالته زينب",
+        quotes: [
+          "خالتي زينب، كل عام وأنتِ بخير وبأجمل حال مع بداية العام.",
+          "رقيك وطيب قلبك لهم مكانة خاصة جداً عندي.",
+          "أسأل الله أن يجعل 2027 سنة أفراح وتوفيق لكِ.",
+          "يا رب يرزقك السكينة وراحة البال في كل أيامك.",
+          "أعتز بقربك وأسعد دائماً بلقائك ودعواتك.",
+          "الله يديم عليكِ الصحة والعافية والستر.",
+          "كل عام وأنتِ بخير يا خالتي العزيزة.",
+          "عسى كل أمنياتك تتحقق وأنتِ في أتم صحة.",
+          "لكِ مني كل التقدير والمحبة من القلب.",
+          "سنة جديدة سعيدة عليكِ يا خالتي زينب."
+        ]
+      }
+    ];
+
+    const tabsEl = document.getElementById("tabs");
+    const titleEl = document.getElementById("sectionTitle");
+    const listEl = document.getElementById("quotesList");
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    function copyQuote(text, btn) {
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        btn.classList.add("copied");
+        showToast("تم نسخ العبارة");
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.classList.remove("copied");
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+
+    function renderSection(index) {
+      document.querySelectorAll(".tab-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+
+      const section = sections[index];
+      titleEl.textContent = section.title;
+      listEl.innerHTML = "";
+
+      section.quotes.forEach((quote, i) => {
+        const item = document.createElement("div");
+        item.className = "quote-item";
+
+        const main = document.createElement("div");
+        main.className = "quote-main";
+
+        const num = document.createElement("div");
+        num.className = "quote-num";
+        num.textContent = i + 1;
+
+        const text = document.createElement("div");
+        text.className = "quote-text";
+        text.textContent = quote;
+
+        const btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "نسخ";
+        btn.addEventListener("click", () => copyQuote(quote, btn));
+
+        main.append(num, text);
+        item.append(main, btn);
+        listEl.appendChild(item);
+      });
+    }
+
+    sections.forEach((section, index) => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn";
+      btn.type = "button";
+      btn.textContent = section.tab;
+      btn.addEventListener("click", () => renderSection(index));
+      tabsEl.appendChild(btn);
+    });
+
+    renderSection(0);
+  </script>
+</body>
+</html>
